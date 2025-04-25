@@ -26,6 +26,8 @@ eksctl create cluster --name=cluster-semaphore \
                       --asg-access \
                       -—external-dns-access
 
+[+] https://docs.aws.amazon.com/eks/latest/userguide/create-cluster.html#_step_2_create_cluster
+
 Run: eksctl create cluster —-help 
 for other options to explore with the eksctl create call
 
@@ -83,6 +85,7 @@ eksctl create nodegroup --cluster=cluster-semaphore \
                        --appmesh-access \
                        --alb-ingress-access 
 
+[+] https://docs.aws.amazon.com/eks/latest/userguide/create-managed-node-group.html#eksctl_create_managed_nodegroup
 
 # List EKS clusters
 eksctl get cluster
@@ -101,7 +104,6 @@ kubectl get nodes -o wide
 
 # Our kubectl context should be automatically changed to new cluster
 kubectl config view --minify
-
 
 Verify Worker Node IAM Role and list of Policies
 Go to Services -> EC2 -> Worker Nodes
