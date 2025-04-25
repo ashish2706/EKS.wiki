@@ -90,6 +90,12 @@ eksctl get cluster
 # List NodeGroups in a cluster
 eksctl get nodegroup --cluster=<clusterName>
 
+Node group is a kind of Autoscaling group in EKS service and its capacity may change depending on the usage in EKS cluster. Hence you may need to update the capacity of nodegroup next time when you come for execution. 
+
+eksctl scale nodegroup --name=<NAME-OF-NODEGROUP> --nodes=<REQUIRED-NODE> --nodes-max=4 --nodes-min=2 --cluster=<cluster-NAME>
+eksctl scale nodegroup --name=semaphore3-nodegroup --nodes=2 --nodes-max=4 --nodes-min=2 --cluster=cluster-semaphore3
+
+
 # List Nodes in current kubernetes cluster
 kubectl get nodes -o wide
 
